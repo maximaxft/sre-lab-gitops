@@ -23,6 +23,8 @@ components:
   telemetry-docs:
     enabled: false
 
+  shipping:
+    replicas: '0'
 prometheus:
   # Reload Prometheus when the alert rules change, without a restart.
   configmapReload:
