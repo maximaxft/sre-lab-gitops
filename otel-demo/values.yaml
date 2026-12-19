@@ -23,6 +23,10 @@ components:
   telemetry-docs:
     enabled: false
 
+  checkout:
+    resources:
+      limits:
+        memory: 10Mi
 prometheus:
   # Reload Prometheus when the alert rules change, without a restart.
   configmapReload:
