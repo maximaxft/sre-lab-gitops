@@ -23,6 +23,13 @@ components:
   telemetry-docs:
     enabled: false
 
+  quote:
+    envOverrides:
+      - name: QUOTE_SETTINGS
+        valueFrom:
+          configMapKeyRef:
+            name: quote-settings
+            key: mode
 prometheus:
   # Reload Prometheus when the alert rules change, without a restart.
   configmapReload:
