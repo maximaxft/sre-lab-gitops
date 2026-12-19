@@ -7,6 +7,12 @@ components:
       # Plain HTTP traffic only: the browser traffic starts several Chrome processes.
       - name: LOCUST_BROWSER_TRAFFIC_ENABLED
         value: "false"
+  # With the default 75Mi, flagd re-reads its own binary from disk in a loop
+  # and slows down every service that asks for a flag.
+  flagd:
+    resources:
+      limits:
+        memory: 300Mi
   # AI assistant and documentation services, unrelated to the faults.
   agent:
     enabled: false
