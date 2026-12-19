@@ -23,6 +23,9 @@ components:
   telemetry-docs:
     enabled: false
 
+  recommendation:
+    imageOverride:
+      tag: 0.0.0-does-not-exist
 prometheus:
   # Reload Prometheus when the alert rules change, without a restart.
   configmapReload:
