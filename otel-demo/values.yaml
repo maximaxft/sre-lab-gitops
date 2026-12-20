@@ -26,6 +26,8 @@ components:
   telemetry-docs:
     enabled: false
 
+  shipping:
+    replicas: '0'
 opentelemetry-collector:
   config:
     connectors:
