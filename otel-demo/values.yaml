@@ -26,6 +26,9 @@ components:
   telemetry-docs:
     enabled: false
 
+  recommendation:
+    imageOverride:
+      tag: 0.0.0-does-not-exist
 opentelemetry-collector:
   config:
     connectors:
