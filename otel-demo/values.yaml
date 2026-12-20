@@ -26,13 +26,6 @@ components:
   telemetry-docs:
     enabled: false
 
-  quote:
-    envOverrides:
-      - name: QUOTE_SETTINGS
-        valueFrom:
-          configMapKeyRef:
-            name: quote-settings
-            key: mode
 opentelemetry-collector:
   config:
     connectors:
