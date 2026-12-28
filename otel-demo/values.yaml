@@ -108,9 +108,12 @@ prometheus:
               annotations:
                 summary: "Deployment {{ $labels.deployment }} is scaled to 0 replicas"
             - alert: ServiceHighErrorRate
+              # load-generator is the synthetic client, not a service of the shop: its failed
+              # calls are already counted by the services it calls. It also calls the "agent"
+              # service, disabled above, so it always fails some calls.
               expr: >-
-                sum by (service_name) (rate(traces_span_metrics_calls_total{status_code="STATUS_CODE_ERROR"}[2m]))
-                / sum by (service_name) (rate(traces_span_metrics_calls_total[2m])) > 0.05
+                sum by (service_name) (rate(traces_span_metrics_calls_total{status_code="STATUS_CODE_ERROR",service_name!="load-generator"}[2m]))
+                / sum by (service_name) (rate(traces_span_metrics_calls_total{service_name!="load-generator"}[2m])) > 0.05
               for: 2m
               labels: {severity: warning, namespace: otel-demo}
               annotations:
