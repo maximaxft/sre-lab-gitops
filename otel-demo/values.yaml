@@ -26,10 +26,6 @@ components:
   telemetry-docs:
     enabled: false
 
-  checkout:
-    envOverrides:
-      - name: PAYMENT_ADDR
-        value: payment:9999
 opentelemetry-collector:
   config:
     connectors:
