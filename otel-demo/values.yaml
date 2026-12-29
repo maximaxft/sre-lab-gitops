@@ -26,6 +26,10 @@ components:
   telemetry-docs:
     enabled: false
 
+  checkout:
+    resources:
+      limits:
+        memory: 10Mi
 opentelemetry-collector:
   config:
     connectors:
