@@ -16,6 +16,15 @@ components:
     resources:
       limits:
         memory: 300Mi
+  # With the default 32Mi limit and GOMEMLIMIT of 16MiB, checkout's heap passes GOMEMLIMIT under
+  # this load: Go then collects garbage without pause and every order takes seconds.
+  checkout:
+    resources:
+      limits:
+        memory: 64Mi
+    envOverrides:
+      - name: GOMEMLIMIT
+        value: 48MiB
   # AI assistant and documentation services, unrelated to the faults.
   agent:
     enabled: false
