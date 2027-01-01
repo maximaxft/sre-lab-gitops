@@ -25,8 +25,7 @@ components:
     envOverrides:
       - name: GOMEMLIMIT
         value: 48MiB
-      - name: PAYMENT_ADDR
-        value: payment:9999
+  # AI assistant and documentation services, unrelated to the faults.
   agent:
     enabled: false
   chatbot:
