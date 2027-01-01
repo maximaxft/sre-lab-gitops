@@ -21,7 +21,7 @@ components:
   checkout:
     resources:
       limits:
-        memory: 10Mi
+        memory: 64Mi
     envOverrides:
       - name: GOMEMLIMIT
         value: 48MiB
